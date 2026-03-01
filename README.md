@@ -51,7 +51,60 @@ projekcik_wot/
 
 ---
 
-## 🚀 Running (when the API works)
+## � Required Data Files
+
+Before running the program, you need to manually download three external files and place them in the `data/` directory.
+
+### 1. `lid.176.bin` — FastText language detection model
+
+Used by the `clans/language.py` module to detect the language of clan names.
+
+- Download from: [https://fasttext.cc/docs/en/language-identification.html](https://fasttext.cc/docs/en/language-identification.html)
+- Direct link: [lid.176.bin](https://dl.fbaipublicfiles.com/fasttext/supervised-models/lid.176.bin)
+- Place at: `data/lid.176.bin`
+
+### 2. `tanks.json` — WoT tank data
+
+Contains tank IDs, names, and tiers. Used by the `tanks/tanks_loader.py` module.
+
+- Download from the **official Wargaming API** (EU server):
+  ```
+  https://api.worldoftanks.eu/wot/encyclopedia/vehicles/?application_id=YOUR_APP_ID&fields=tank_id,short_name,tier
+  ```
+- Utwórz `application_id` na [developers.wargaming.net](https://developers.wargaming.net/) (bezpłatne konto)
+- Zapisz odpowiedź jako `data/tanks.json`
+- Expected format:
+  ```json
+  {
+    "data": {
+      "1": { "tank_id": 1, "short_name": "T1 Cunningham", "tier": 1 },
+      ...
+    }
+  }
+  ```
+
+### 3. `exp_wn8.json` — WN8 expected values
+
+Contains expected WN8 values per tank (expDef, expFrag, expDamage, expSpot, expWinRate). Used for WN8 rating calculation.
+
+- Download from: [https://github.com/modxvm/XVM/blob/develop/src/res/xvm/res/wn8data.json](https://github.com/modxvm/XVM/blob/develop/src/res/xvm/res/wn8data.json)
+  or the official source: [https://static.modxvm.com/wn8-data-exp/json/wn8exp.json](https://static.modxvm.com/wn8-data-exp/json/wn8exp.json)
+- Place at: `data/exp_wn8.json`
+- Expected format:
+  ```json
+  {
+    "data": [
+      { "IDNum": 1, "expDef": 0.6, "expFrag": 0.8, "expDamage": 100.0, "expSpot": 1.0, "expWinRate": 49.0 },
+      ...
+    ]
+  }
+  ```
+
+> **Note:** The `data/` directory is listed in `.gitignore` — these files are not included in the repository and must be downloaded separately.
+
+---
+
+## �🚀 Running (when the API works)
 
 **Requirements:**
 - Python 3.10+
